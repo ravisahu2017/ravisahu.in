@@ -111,22 +111,35 @@
            ravisahu.in — Main Stylesheet
            ───────────────────────────────────────────── */
 
-        body { font-family: 'Inter', sans-serif; }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
 
         /* ── 3-D Badge Flip ── */
-        .badge-flip.flipped { transform: rotateY(180deg); }
+        .badge-flip.flipped {
+            transform: rotateY(180deg);
+        }
 
         /* ── Social proof marquee ── */
         @keyframes brand-slide {
-            0%   { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
         }
+
         .brand-track {
             display: flex;
             animation: brand-slide 18s linear infinite;
             width: max-content;
         }
-        .brand-track:hover { animation-play-state: paused; }
+
+        .brand-track:hover {
+            animation-play-state: paused;
+        }
 
         /* ── Timeline vertical connector ── */
         .timeline-step:not(:last-child)::after {
@@ -143,6 +156,7 @@
         .outcome-card {
             transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
         }
+
         .outcome-card:hover {
             transform: translateY(-2px);
             box-shadow: 0 8px 30px -6px rgba(59, 130, 246, 0.18);
@@ -150,9 +164,17 @@
 
         /* ── Free call banner pulse ring ── */
         @keyframes ping-slow {
-            75%, 100% { transform: scale(2); opacity: 0; }
+
+            75%,
+            100% {
+                transform: scale(2);
+                opacity: 0;
+            }
         }
-        .ping-slow { animation: ping-slow 2.2s cubic-bezier(0, 0, 0.2, 1) infinite; }
+
+        .ping-slow {
+            animation: ping-slow 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
 
         /* ── Case study / outcome badge ── */
         .cs-badge {
@@ -172,7 +194,8 @@
             scroll-behavior: smooth;
             scroll-snap-type: y mandatory;
         }
-        main > section {
+
+        main>section {
             scroll-snap-align: start;
             scroll-snap-stop: always;
             scroll-margin-top: 64px;
@@ -189,7 +212,13 @@
             gap: 10px;
             z-index: 40;
         }
-        @media (max-width: 1279px) { #section-nav { display: none; } }
+
+        @media (max-width: 1279px) {
+            #section-nav {
+                display: none;
+            }
+        }
+
         .snav-dot {
             position: relative;
             display: flex;
@@ -199,6 +228,7 @@
             cursor: pointer;
             padding: 2px 0;
         }
+
         .snav-label {
             opacity: 0;
             transform: translateX(6px);
@@ -213,9 +243,18 @@
             padding: 3px 10px;
             border-radius: 99px;
         }
-        .dark .snav-label { background: rgba(255, 255, 255, 0.10); color: #f1f5f9; }
+
+        .dark .snav-label {
+            background: rgba(255, 255, 255, 0.10);
+            color: #f1f5f9;
+        }
+
         .snav-dot:hover .snav-label,
-        .snav-dot.s-active .snav-label { opacity: 1; transform: translateX(0); }
+        .snav-dot.s-active .snav-label {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
         .snav-pip {
             width: 8px;
             height: 8px;
@@ -224,9 +263,19 @@
             transition: background 0.3s, transform 0.3s, width 0.3s;
             flex-shrink: 0;
         }
-        .dark .snav-pip { background: #475569; }
-        .snav-dot.s-active .snav-pip { background: #2563eb; transform: scale(1.4); }
-        .snav-dot:hover .snav-pip { background: #60a5fa; }
+
+        .dark .snav-pip {
+            background: #475569;
+        }
+
+        .snav-dot.s-active .snav-pip {
+            background: #2563eb;
+            transform: scale(1.4);
+        }
+
+        .snav-dot:hover .snav-pip {
+            background: #60a5fa;
+        }
     </style>
 </head>
 
@@ -301,31 +350,43 @@
 
         <!-- Floating dot section nav (xl screens only) -->
         <nav id="section-nav" aria-label="Page sections">
-            <div class="snav-dot s-active" data-target="sec-hero" onclick="document.getElementById('sec-hero').scrollIntoView({behavior:'smooth'})">
+            <div class="snav-dot s-active" data-target="sec-hero"
+                onclick="document.getElementById('sec-hero').scrollIntoView({behavior:'smooth'})">
                 <span class="snav-label">Intro</span>
                 <span class="snav-pip"></span>
             </div>
-            <div class="snav-dot" data-target="sec-outcomes" onclick="document.getElementById('sec-outcomes').scrollIntoView({behavior:'smooth'})">
+            <div class="snav-dot" data-target="sec-outcomes"
+                onclick="document.getElementById('sec-outcomes').scrollIntoView({behavior:'smooth'})">
                 <span class="snav-label">Services</span>
                 <span class="snav-pip"></span>
             </div>
-            <div class="snav-dot" data-target="sec-process" onclick="document.getElementById('sec-process').scrollIntoView({behavior:'smooth'})">
+            <div class="snav-dot" data-target="sec-process"
+                onclick="document.getElementById('sec-process').scrollIntoView({behavior:'smooth'})">
                 <span class="snav-label">Process</span>
                 <span class="snav-pip"></span>
             </div>
-            <div class="snav-dot" data-target="sec-why" onclick="document.getElementById('sec-why').scrollIntoView({behavior:'smooth'})">
+            <div class="snav-dot" data-target="sec-agentic"
+                onclick="document.getElementById('sec-agentic').scrollIntoView({behavior:'smooth'})">
+                <span class="snav-label">Agentic SDLC</span>
+                <span class="snav-pip"></span>
+            </div>
+            <div class="snav-dot" data-target="sec-why"
+                onclick="document.getElementById('sec-why').scrollIntoView({behavior:'smooth'})">
                 <span class="snav-label">Why Me</span>
                 <span class="snav-pip"></span>
             </div>
-            <div class="snav-dot" data-target="sec-faq" onclick="document.getElementById('sec-faq').scrollIntoView({behavior:'smooth'})">
+            <div class="snav-dot" data-target="sec-faq"
+                onclick="document.getElementById('sec-faq').scrollIntoView({behavior:'smooth'})">
                 <span class="snav-label">FAQ</span>
                 <span class="snav-pip"></span>
             </div>
-            <div class="snav-dot" data-target="sec-projects" onclick="document.getElementById('sec-projects').scrollIntoView({behavior:'smooth'})">
+            <div class="snav-dot" data-target="sec-projects"
+                onclick="document.getElementById('sec-projects').scrollIntoView({behavior:'smooth'})">
                 <span class="snav-label">Projects</span>
                 <span class="snav-pip"></span>
             </div>
-            <div class="snav-dot" data-target="sec-casestudies" onclick="document.getElementById('sec-casestudies').scrollIntoView({behavior:'smooth'})">
+            <div class="snav-dot" data-target="sec-casestudies"
+                onclick="document.getElementById('sec-casestudies').scrollIntoView({behavior:'smooth'})">
                 <span class="snav-label">Case Studies</span>
                 <span class="snav-pip"></span>
             </div>
@@ -744,6 +805,257 @@
             </div>
         </section>
 
+        <!-- ⑤b Agentic Development: SDLC Workflow & Demo Project Structure -->
+        <section id="sec-agentic" class="space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div class="space-y-1">
+                    <p
+                        class="text-[11px] font-mono uppercase tracking-widest text-blue-600 dark:text-blue-400 font-semibold">
+                        AI-Native Engineering</p>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Agentic SDLC Workflow</h2>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm max-w-2xl">How I combine senior architecture
+                        leadership with structured multi-agent coding workflows to ship production software 3–5× faster
+                        — without sacrificing code quality or security.</p>
+                </div>
+                <span
+                    class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/60 px-3 py-1 rounded-full shrink-0 self-start sm:self-auto">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Human-in-the-Loop
+                </span>
+            </div>
+
+            <!-- 6-Stage Agentic SDLC Pipeline -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Stage 01 -->
+                <div
+                    class="outcome-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-3 shadow-sm">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <span
+                                class="w-7 h-7 rounded-lg bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 font-mono text-xs font-bold flex items-center justify-center">01</span>
+                            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Spec &amp; Context</h3>
+                        </div>
+                        <span
+                            class="cs-badge bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300">Human + Agent</span>
+                    </div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Turn founder goals into
+                        versioned specs, domain rules (<code
+                            class="text-[11px] font-mono text-slate-700 dark:text-slate-300">AGENTS.md</code>), and
+                        explicit acceptance criteria before any code is generated.</p>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span
+                            class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 px-2 py-0.5 rounded-full font-medium">PRD Spec</span>
+                        <span
+                            class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 px-2 py-0.5 rounded-full font-medium">Repo Rules</span>
+                    </div>
+                </div>
+
+                <!-- Stage 02 -->
+                <div
+                    class="outcome-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-3 shadow-sm">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <span
+                                class="w-7 h-7 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-mono text-xs font-bold flex items-center justify-center">02</span>
+                            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Plan &amp; Decompose</h3>
+                        </div>
+                        <span
+                            class="cs-badge bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">Planner Agent</span>
+                    </div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Break features into an
+                        execution plan with typed API contracts, DB schemas, and independent task slices reviewed and
+                        approved up front.</p>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span
+                            class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 px-2 py-0.5 rounded-full font-medium">Task Graph</span>
+                        <span
+                            class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 px-2 py-0.5 rounded-full font-medium">API Contracts</span>
+                    </div>
+                </div>
+
+                <!-- Stage 03 -->
+                <div
+                    class="outcome-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-3 shadow-sm">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <span
+                                class="w-7 h-7 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-mono text-xs font-bold flex items-center justify-center">03</span>
+                            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Parallel Build</h3>
+                        </div>
+                        <span
+                            class="cs-badge bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">Coding Agents</span>
+                    </div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Specialized agents execute in
+                        isolated git worktrees — building UI, backend APIs, and migrations in parallel using reusable
+                        project skills.</p>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span
+                            class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 px-2 py-0.5 rounded-full font-medium">Git Worktrees</span>
+                        <span
+                            class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 px-2 py-0.5 rounded-full font-medium">Reusable Skills</span>
+                    </div>
+                </div>
+
+                <!-- Stage 04 -->
+                <div
+                    class="outcome-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-3 shadow-sm">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <span
+                                class="w-7 h-7 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 font-mono text-xs font-bold flex items-center justify-center">04</span>
+                            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Auto-Verification</h3>
+                        </div>
+                        <span
+                            class="cs-badge bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300">QA Agent</span>
+                    </div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Every change runs through
+                        typechecks, unit/integration suites, and browser E2E checks in a self-healing test loop before a
+                        PR is opened.</p>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span
+                            class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 px-2 py-0.5 rounded-full font-medium">Unit &amp; E2E</span>
+                        <span
+                            class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 px-2 py-0.5 rounded-full font-medium">Self-Healing Loop</span>
+                    </div>
+                </div>
+
+                <!-- Stage 05 -->
+                <div
+                    class="outcome-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-3 shadow-sm">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <span
+                                class="w-7 h-7 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 font-mono text-xs font-bold flex items-center justify-center">05</span>
+                            <h3 class="text-sm font-bold text-slate-900 dark:text-white">AI + CTO Review</h3>
+                        </div>
+                        <span
+                            class="cs-badge bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300">Zero Blind Merges</span>
+                    </div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Automated security &amp; diff
+                        audits catch edge cases first; I personally review architecture, data safety, and performance
+                        before merge.</p>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span
+                            class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 px-2 py-0.5 rounded-full font-medium">Security Audit</span>
+                        <span
+                            class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 px-2 py-0.5 rounded-full font-medium">CTO Sign-off</span>
+                    </div>
+                </div>
+
+                <!-- Stage 06 -->
+                <div
+                    class="outcome-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-3 shadow-sm">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <span
+                                class="w-7 h-7 rounded-lg bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 font-mono text-xs font-bold flex items-center justify-center">06</span>
+                            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Ship &amp; Compound</h3>
+                        </div>
+                        <span
+                            class="cs-badge bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300">Release + Learn</span>
+                    </div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">CI/CD deploys with rollback
+                        guards while post-merge lessons are codified back into skills &amp; rules — making every sprint
+                        faster than the last.</p>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span
+                            class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 px-2 py-0.5 rounded-full font-medium">CI/CD Gates</span>
+                        <span
+                            class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 px-2 py-0.5 rounded-full font-medium">Living Skills</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Demo Agentic Project Structure -->
+            <div
+                class="bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden shadow-lg">
+                <!-- Window chrome -->
+                <div
+                    class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-slate-900 border-b border-slate-800">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                        <span class="ml-2 text-xs font-mono text-slate-300 font-semibold">Demo Agentic Project Structure</span>
+                    </div>
+                    <span class="text-[11px] font-mono text-slate-400">Click any highlighted file to inspect →</span>
+                </div>
+
+                <div class="grid lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-800">
+                    <!-- Directory Tree -->
+                    <div class="lg:col-span-6 p-5 font-mono text-[11px] sm:text-xs leading-6 text-slate-300 overflow-x-auto">
+                        <div class="text-blue-400 font-semibold mb-1"><i class="fas fa-folder-open mr-1.5"></i>my-agentic-app/</div>
+                        <div class="space-y-0.5">
+                            <button type="button" data-agent-file="agents-md"
+                                class="agent-file-btn w-full text-left px-2 py-0.5 rounded-md bg-blue-500/20 text-blue-300 border border-blue-500/40 flex items-center justify-between gap-2 transition-colors">
+                                <span>├── <i class="fas fa-file-code text-blue-400 mr-1"></i><strong>AGENTS.md</strong></span>
+                                <span class="text-[10px] text-slate-400 truncate">repo rules &amp; commands</span>
+                            </button>
+                            <div class="px-2 text-slate-400">├── <i class="fas fa-folder text-amber-400 mr-1"></i>.agents/</div>
+                            <div class="px-2 text-slate-400">│   ├── <i class="fas fa-folder text-amber-400 mr-1"></i>skills/ <span class="text-slate-500"># reusable playbooks</span></div>
+                            <button type="button" data-agent-file="skill-md"
+                                class="agent-file-btn w-full text-left px-2 py-0.5 rounded-md hover:bg-slate-800/80 text-emerald-300 border border-transparent flex items-center justify-between gap-2 transition-colors">
+                                <span>│   │   └── <i class="fas fa-bolt text-emerald-400 mr-1"></i>db-migration/<strong>SKILL.md</strong></span>
+                                <span class="text-[10px] text-slate-500 truncate">safe schema playbook</span>
+                            </button>
+                            <div class="px-2 text-slate-400">│   ├── <i class="fas fa-folder text-amber-400 mr-1"></i>workflows/</div>
+                            <button type="button" data-agent-file="workflow-md"
+                                class="agent-file-btn w-full text-left px-2 py-0.5 rounded-md hover:bg-slate-800/80 text-purple-300 border border-transparent flex items-center justify-between gap-2 transition-colors">
+                                <span>│   │   └── <i class="fas fa-project-diagram text-purple-400 mr-1"></i><strong>feature-ship.md</strong></span>
+                                <span class="text-[10px] text-slate-500 truncate">plan → build → verify</span>
+                            </button>
+                            <div class="px-2 text-slate-400">│   └── <i class="fas fa-shield-alt text-rose-400 mr-1"></i>rules/ <span class="text-slate-500"># security &amp; style guardrails</span></div>
+                            <div class="px-2 text-slate-400">├── <i class="fas fa-folder text-sky-400 mr-1"></i>docs/</div>
+                            <button type="button" data-agent-file="spec-md"
+                                class="agent-file-btn w-full text-left px-2 py-0.5 rounded-md hover:bg-slate-800/80 text-sky-300 border border-transparent flex items-center justify-between gap-2 transition-colors">
+                                <span>│   ├── specs/<strong>001-auth.md</strong></span>
+                                <span class="text-[10px] text-slate-500 truncate">source-of-truth PRD</span>
+                            </button>
+                            <div class="px-2 text-slate-400">│   ├── architecture/ <span class="text-slate-500"># ADRs &amp; system diagrams</span></div>
+                            <div class="px-2 text-slate-400">│   └── plans/ <span class="text-slate-500"># active task checklists</span></div>
+                            <div class="px-2 text-slate-400">├── <i class="fas fa-folder text-slate-400 mr-1"></i>src/</div>
+                            <div class="px-2 text-slate-400">│   ├── modules/ <span class="text-slate-500"># feature-sliced, low coupling</span></div>
+                            <div class="px-2 text-slate-400">│   ├── shared/ <span class="text-slate-500"># typed contracts &amp; UI kit</span></div>
+                            <div class="px-2 text-slate-400">│   └── tests/ <span class="text-slate-500"># fast unit + E2E suites</span></div>
+                            <div class="px-2 text-slate-400">├── <i class="fas fa-vial text-amber-400 mr-1"></i>evals/ <span class="text-slate-500"># agent prompt &amp; flow benchmarks</span></div>
+                            <div class="px-2 text-slate-400">└── <i class="fas fa-code-branch text-emerald-400 mr-1"></i>.github/workflows/ <span class="text-slate-500"># CI + AI PR review</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive File Preview -->
+                    <div class="lg:col-span-6 p-5 bg-slate-900/50 flex flex-col justify-between gap-4">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+                                <span id="agentPreviewPath" class="text-xs font-mono font-semibold text-blue-300">AGENTS.md</span>
+                                <span id="agentPreviewBadge"
+                                    class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/20 text-blue-300">Context &amp; Guardrails</span>
+                            </div>
+                            <pre id="agentPreviewCode"
+                                class="text-[11px] sm:text-xs font-mono text-slate-300 leading-relaxed whitespace-pre-wrap overflow-x-auto"># Repo Rules for AI Agents
+- Stack: TypeScript, Next.js, Postgres, Prisma
+- Architecture: Feature-sliced under src/modules/*
+- Never bypass auth middleware or commit secrets
+
+## Mandatory Verification Before PR
+1. npm run typecheck
+2. npm run test:unit
+3. npm run test:e2e -- --grep @smoke
+
+## Workflow
+- Read docs/specs/ before editing code
+- Write a plan in docs/plans/ for multi-file tasks</pre>
+                        </div>
+                        <div class="flex items-center justify-between pt-3 border-t border-slate-800/80 text-[11px] text-slate-400">
+                            <span>Built for Claude Code, Cursor, Codex &amp; Antigravity</span>
+                            <a href="https://wa.me/918586004551?text=Hi%20Ravi%2C%20I%27d%20like%20to%20set%20up%20an%20agentic%20engineering%20workflow%20for%20my%20team."
+                                target="_blank"
+                                class="text-blue-400 hover:text-blue-300 font-semibold hover:underline shrink-0">Adopt this setup →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section id="sec-why"
             class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 sm:p-8 space-y-6 shadow-sm">
             <div class="space-y-1 text-center max-w-xl mx-auto">
@@ -862,7 +1174,7 @@
                     <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Live Projects I've Built
                     </h2>
                 </div>
-                <span class="text-[11px] text-slate-400 dark:text-slate-500 font-medium shrink-0">2 projects · more
+                <span class="text-[11px] text-slate-400 dark:text-slate-500 font-medium shrink-0">3 projects · more
                     coming →</span>
             </div>
 
@@ -1008,6 +1320,65 @@
                             <span
                                 class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 px-2 py-0.5 rounded-full font-medium">Cloud
                                 Infra</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project: SPR Infra Homez -->
+                <div
+                    class="group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-300">
+                    <!-- Live preview thumbnail -->
+                    <div class="relative overflow-hidden bg-slate-100 dark:bg-slate-800 h-44">
+                        <img src="https://image.thum.io/get/width/640/crop/440/https://www.sprinfrahomez.com/"
+                            alt="SPR Infra Homez – Construction &amp; Real Estate Sales Platform"
+                            class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                            onerror="this.onerror=null; this.src='https://placehold.co/640x440/f1f5f9/64748b?text=sprinfrahomez.com';">
+                        <!-- Live badge -->
+                        <div
+                            class="absolute top-3 left-3 flex items-center gap-1.5 bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm px-2.5 py-1 rounded-full shadow-sm">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <span
+                                class="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 tracking-wide uppercase">Live</span>
+                        </div>
+                        <!-- Visit overlay on hover -->
+                        <a href="https://www.sprinfrahomez.com/" target="_blank"
+                            class="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/40 flex items-center justify-center transition-all duration-300">
+                            <span
+                                class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white text-slate-900 font-bold text-xs px-4 py-2 rounded-xl flex items-center gap-2 shadow-lg">
+                                <i class="fas fa-external-link-alt text-[10px]"></i> Visit Site
+                            </span>
+                        </a>
+                    </div>
+                    <!-- Card body -->
+                    <div class="p-5 space-y-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-900 dark:text-white leading-snug">SPR Infra
+                                    Homez</h3>
+                                <a href="https://www.sprinfrahomez.com/" target="_blank"
+                                    class="text-[11px] text-blue-600 dark:text-blue-400 hover:underline font-medium">sprinfrahomez.com
+                                    ↗</a>
+                            </div>
+                            <span
+                                class="cs-badge bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 shrink-0">Real
+                                Estate</span>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                            End-to-end platform for a real estate builder to manage construction operations and
+                            property sales — streamlining project tracking, inventory, and buyer enquiries.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span
+                                class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 px-2 py-0.5 rounded-full font-medium">Real
+                                Estate</span>
+                            <span
+                                class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 px-2 py-0.5 rounded-full font-medium">Construction</span>
+                            <span
+                                class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 px-2 py-0.5 rounded-full font-medium">Sales
+                                Management</span>
+                            <span
+                                class="text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 px-2 py-0.5 rounded-full font-medium">Custom
+                                Platform</span>
                         </div>
                     </div>
                 </div>
@@ -1243,7 +1614,7 @@
 
         // ── Section dot navigator ──
         (function () {
-            const sectionIds = ['sec-hero','sec-outcomes','sec-process','sec-why','sec-faq','sec-projects','sec-casestudies'];
+            const sectionIds = ['sec-hero', 'sec-outcomes', 'sec-process', 'sec-agentic', 'sec-why', 'sec-faq', 'sec-projects', 'sec-casestudies'];
             const dots = {};
             document.querySelectorAll('#section-nav .snav-dot').forEach(dot => {
                 const id = dot.dataset.target;
@@ -1270,11 +1641,102 @@
             const observer = new IntersectionObserver(entries => {
                 entries.forEach(e => { ratios[e.target.id] = e.intersectionRatio; });
                 updateActive();
-            }, { threshold: Array.from({length: 21}, (_, i) => i * 0.05) });
+            }, { threshold: Array.from({ length: 21 }, (_, i) => i * 0.05) });
 
             sectionIds.forEach(id => {
                 const el = document.getElementById(id);
                 if (el) observer.observe(el);
+            });
+        })();
+
+        // ── Interactive Demo Agentic Project Structure ──
+        (function () {
+            const files = {
+                'agents-md': {
+                    path: 'AGENTS.md',
+                    badge: 'Context & Guardrails',
+                    code: `# Repo Rules for AI Agents
+- Stack: TypeScript, Next.js, Postgres, Prisma
+- Architecture: Feature-sliced under src/modules/*
+- Never bypass auth middleware or commit secrets
+
+## Mandatory Verification Before PR
+1. npm run typecheck
+2. npm run test:unit
+3. npm run test:e2e -- --grep @smoke
+
+## Workflow
+- Read docs/specs/ before editing code
+- Write a plan in docs/plans/ for multi-file tasks`
+                },
+                'skill-md': {
+                    path: '.agents/skills/db-migration/SKILL.md',
+                    badge: 'Reusable Skill',
+                    code: `---
+name: db-migration
+description: Safe zero-downtime Postgres migrations
+---
+
+## Checklist
+1. Prefer expand-and-contract over destructive alters
+2. Add indexes CONCURRENTLY on large tables
+3. Generate migration + update Prisma schema
+4. Run rollback test against local shadow DB
+5. Attach EXPLAIN ANALYZE output to the PR`
+                },
+                'workflow-md': {
+                    path: '.agents/workflows/feature-ship.md',
+                    badge: 'SDLC Automation',
+                    code: `# /feature-ship Workflow
+1. Load spec from docs/specs/<feature>.md
+2. Draft implementation plan & API types -> await approval
+3. Spawn parallel agents in isolated git worktrees:
+   - UI components + client state
+   - API endpoints + DB migration
+   - Unit & Playwright E2E tests
+4. Run full verification suite (self-heal on failure)
+5. Open PR with risk summary for CTO review`
+                },
+                'spec-md': {
+                    path: 'docs/specs/001-auth.md',
+                    badge: 'Source-of-Truth Spec',
+                    code: `# Spec 001: Role-Based Auth & Tenant Isolation
+
+## Acceptance Criteria
+- [ ] OTP + Google OAuth login with HTTP-only sessions
+- [ ] Every DB query scoped by tenant_id via middleware
+- [ ] Audit log written on role/permission updates
+
+## Non-Goals
+- SAML SSO (deferred to Phase 2)
+
+## Verification
+- Automated E2E test proves cross-tenant access returns 403`
+                }
+            };
+
+            const buttons = document.querySelectorAll('.agent-file-btn');
+            const pathEl = document.getElementById('agentPreviewPath');
+            const badgeEl = document.getElementById('agentPreviewBadge');
+            const codeEl = document.getElementById('agentPreviewCode');
+
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const key = btn.dataset.agentFile;
+                    const file = files[key];
+                    if (!file) return;
+
+                    buttons.forEach(b => {
+                        b.classList.remove('bg-blue-500/20', 'border-blue-500/40');
+                        b.classList.add('border-transparent');
+                    });
+                    btn.classList.add('bg-blue-500/20', 'border-blue-500/40');
+                    btn.classList.remove('border-transparent');
+
+                    pathEl.textContent = file.path;
+                    badgeEl.textContent = file.badge;
+                    codeEl.textContent = file.code;
+                });
             });
         })();
     </script>
